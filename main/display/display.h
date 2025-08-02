@@ -24,11 +24,13 @@ public:
     virtual void ShowNotification(const std::string &notification, int duration_ms = 3000);
     virtual void SetEmotion(const char* emotion);
     virtual void SetChatMessage(const char* role, const char* content);
+    virtual void SetMusicInfo(const char* song_name);
     virtual void SetIcon(const char* icon);
     virtual void SetPreviewImage(const lv_img_dsc_t* image);
     virtual void SetTheme(const std::string& theme_name);
     virtual std::string GetTheme() { return current_theme_name_; }
     virtual void UpdateStatusBar(bool update_all = false);
+    virtual void ShowTimeWeather(bool show) {}  // 默认空实现，子类可以选择重写
 
     inline int width() const { return width_; }
     inline int height() const { return height_; }

@@ -23,6 +23,21 @@ set(SOURCES "audio_codecs/audio_codec.cc"
             "settings.cc"
             "background_task.cc"
             "main.cc"
+
+            "boards/otto-robot/weather_images/weather_icons_mapping.c"
+            "boards/otto-robot/weather_images/weather_sunny.c"
+            "boards/otto-robot/weather_images/weather_clear_night.c"
+            "boards/otto-robot/weather_images/weather_partly_cloudy.c"
+            "boards/otto-robot/weather_images/weather_cloudy.c"
+            "boards/otto-robot/weather_images/weather_shower.c"
+            "boards/otto-robot/weather_images/weather_rain.c"
+            "boards/otto-robot/weather_images/weather_thunderstorm.c"
+            "boards/otto-robot/weather_images/weather_snow.c"
+            "boards/otto-robot/weather_images/weather_sleet.c"
+            "boards/otto-robot/weather_images/weather_fog.c"
+            "boards/otto-robot/weather_images/weather_wind.c"
+            "boards/otto-robot/weather_images/weather_dust.c"
+            "boards/otto-robot/weather_images/weather_unknown.c"
             )
 
 set(INCLUDE_DIRS "." "display" "audio_codecs" "protocols" "audio_processing")

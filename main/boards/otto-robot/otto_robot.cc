@@ -5,6 +5,8 @@
 #include <esp_lcd_panel_vendor.h>
 #include <esp_log.h>
 #include <wifi_station.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
 
 #include "application.h"
 #include "audio_codecs/no_audio_codec.h"
@@ -19,6 +21,8 @@
 #include "power_manager.h"
 #include "system_reset.h"
 #include "wifi_board.h"
+#include "weather_service.h"
+#include "weather_config.h"
 
 #define TAG "OttoRobot"
 
@@ -110,6 +114,8 @@ public:
         InitializeButtons();
         InitializePowerManager();
         InitializeOttoController();
+        // 移除这里的天气服务初始化，避免在网络未准备好时阻塞
+        InitializeWeatherService();
         GetBacklight()->RestoreBrightness();
     }
 
@@ -132,6 +138,25 @@ public:
         discharging = !charging;
         level = power_manager_->GetBatteryLevel();
         return true;
+    }
+
+    // 天气服务初始化方法
+    void InitializeWeatherService() {
+        ESP_LOGI(TAG, "开始初始化天气服务");
+    
+        // 直接使用配置文件中的宏定义
+        std::string api_key = WEATHER_API_KEY;
+        ESP_LOGI(TAG, "API密钥: %s", api_key.c_str());
+        double latitude = DEFAULT_LATITUDE;
+        double longitude = DEFAULT_LONGITUDE;
+        ESP_LOGI(TAG, "位置: %.4f, %.4f", latitude, longitude);
+        
+        if (!api_key.empty()) {
+            WeatherManager::GetInstance().Initialize(api_key, latitude, longitude);
+            ESP_LOGI(TAG, "心知天气服务已初始化，位置: %.4f, %.4f", latitude, longitude);
+        } else {
+            ESP_LOGW(TAG, "心知天气服务未初始化：API密钥为空");
+        }
     }
 };
 
